@@ -4,16 +4,23 @@ const url= 'https://jsonplaceholder.typicode.com/posts';
 genBtn.addEventListener('click',ftchApi)
 
 async function ftchApi(){
+    
     try{
         const ftchdata = await fetch(url);
         const jsonftch = await ftchdata.json();
-        console.log("asdasd")
+        jsonftch.forEach(displayData);
+        
     }
     catch{
         console.log('error')
     }
 }
-function displayData(){
-    
-    datLi.appendChild();
+function displayData(x){
+    const markup = 
+    `<ul id="${x.id}">
+      <li>Title: ${x.title}</li>
+      <li>Body: ${x.body}</li>
+    </ul>`;
+    datLi.insertAdjacentHTML("beforeend", markup);
+
 }
